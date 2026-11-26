@@ -1,0 +1,612 @@
+/*-- scss:defaults --*/
+
+// Riso Zine
+// Two risograph inks on uncoated paper: fluorescent pink over medium blue,
+// overprinting to violet. Halftone fields, slight misregistration and
+// taped-on stickers.
+//
+// px values below are in slide pixels (default 1050x700) and scale with the deck.
+
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Instrument+Sans:ital,wght@0,400;0,600;1,400&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap');
+
+// inks & paper
+$riso-paper: #F3EEE3 !default;
+$riso-ink: #153E86 !default;         // dark blue, used for text
+$riso-ink-deep: #0B2556 !default;
+$riso-pink: #FF48B0 !default;        // fluorescent pink
+$riso-blue: #0078BF !default;        // medium blue
+$riso-pink-light: #FFD0E8 !default;
+$riso-pink-marker: #FFB3DC !default;
+$riso-pink-tint: #FBE1EE !default;
+$riso-blue-tint: #D6E6F4 !default;
+$riso-orange: #FF6C2F !default;
+$riso-orange-tint: #FFE0CC !default;
+$riso-code-bg: #0B5594 !default;
+
+// fonts
+$font-family-sans-serif: "Instrument Sans", "Helvetica Neue", sans-serif !default;
+$font-family-monospace: "Space Mono", "SFMono-Regular", Menlo, monospace !default;
+$riso-heading-font: "Bricolage Grotesque", "Instrument Sans", sans-serif !default;
+
+// slide padding
+$riso-pad-y: 46px !default;
+$riso-pad-x: 56px !default;
+
+// reveal / quarto variables
+$body-bg: $riso-paper !default;
+$body-color: $riso-ink !default;
+$link-color: $riso-ink !default;
+$selection-bg: $riso-pink !default;
+$selection-color: $riso-paper !default;
+
+$presentation-font-size-root: 23px !default;
+$presentation-line-height: 1.4 !default;
+$presentation-block-margin: 16px !default;
+$presentation-heading-font: $riso-heading-font !default;
+$presentation-heading-font-weight: 800 !default;
+$presentation-heading-letter-spacing: -0.02em !default;
+$presentation-heading-line-height: 1.05 !default;
+$presentation-h1-font-size: 66px !default;
+$presentation-h2-font-size: 46px !default;
+$presentation-h3-font-size: 18px !default;
+$presentation-title-slide-text-align: left !default;
+
+$code-block-font-size: 17px !default;
+$code-color: $riso-ink !default;
+$code-bg: $riso-pink-light !default;
+
+$callout-color-note: $riso-blue !default;
+$callout-color-tip: $riso-pink !default;
+$callout-color-important: $riso-ink !default;
+$callout-color-caution: $riso-orange !default;
+$callout-color-warning: $riso-orange !default;
+
+$tabset-border-color: $riso-ink !default;
+
+/*-- scss:rules --*/
+
+// a halftone dot field, printed in blue
+@mixin riso-halftone($dot: 3px, $step: 11px, $color: $riso-blue) {
+  background-image: radial-gradient($color $dot, transparent ($dot + 0.8px));
+  background-size: $step $step;
+  background-repeat: repeat;
+}
+
+// pink highlighter stroke behind the lower half of the text
+@mixin riso-marker {
+  background: linear-gradient(transparent 56%, $riso-pink-marker 56%);
+}
+
+// small rotated label, like a taped-on tag
+@mixin riso-sticker {
+  display: inline-block;
+  font-family: $font-family-monospace;
+  font-weight: 700;
+  font-style: normal;
+  font-size: 18px;
+  line-height: 1.4;
+  background: $riso-ink;
+  color: $riso-paper;
+  padding: 7px 16px;
+  transform: rotate(-3deg);
+}
+
+// ---- slide frame ------------------------------------------------------------
+
+.reveal .slides section.slide,
+.reveal .slides section#title-slide {
+  box-sizing: border-box;
+  height: 100%;
+  padding: $riso-pad-y $riso-pad-x;
+}
+
+// ---- headings ---------------------------------------------------------------
+
+// slide titles get a pink highlighter stroke behind their lower half
+.reveal .slide:not(.title-slide) > h2 {
+  width: fit-content;
+  max-width: 100%;
+  @include riso-marker;
+  margin: 0 0 30px;
+}
+
+.reveal h3 {
+  font-family: $font-family-monospace;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+// ---- text -------------------------------------------------------------------
+
+.reveal p {
+  line-height: 1.5;
+}
+
+.reveal a {
+  text-decoration: underline;
+  text-decoration-color: $riso-pink;
+  text-decoration-thickness: 6px;
+  text-underline-offset: 6px;
+  text-decoration-skip-ink: none;
+
+  &:hover {
+    color: $riso-ink-deep;
+  }
+}
+
+.reveal strong {
+  font-weight: 600;
+}
+
+// diamond bullets in pink ink
+.reveal ul,
+.reveal ul ul {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  list-style: none;
+  padding: 0;
+  margin: 0 0 $presentation-block-margin 0;
+  line-height: 1.4;
+
+  > li {
+    position: relative;
+    padding-left: 33px;
+
+    &::before {
+      content: "";
+      position: absolute;
+      left: 4px;
+      top: 0.45em;
+      width: 15px;
+      height: 15px;
+      background: $riso-pink;
+      transform: rotate(45deg);
+    }
+  }
+}
+
+.reveal ul ul {
+  margin: 18px 0 0;
+
+  > li::before {
+    background: transparent;
+    border: 3px solid $riso-pink;
+    box-sizing: border-box;
+    width: 11px;
+    height: 11px;
+    left: 6px;
+  }
+}
+
+.reveal ol {
+  margin-left: 33px;
+
+  > li {
+    padding-left: 4px;
+    margin-bottom: 10px;
+  }
+
+  > li::marker {
+    font-family: $font-family-monospace;
+    font-weight: 700;
+    color: $riso-pink;
+  }
+}
+
+.reveal blockquote {
+  width: auto;
+  margin: 23px 0;
+  padding: 16px 23px;
+  font-style: normal;
+  color: $riso-ink;
+  background: $riso-pink-light;
+  border: 4px solid $riso-ink;
+  box-shadow: 8px 8px 0 $riso-blue;
+  transform: rotate(-0.6deg);
+
+  p {
+    margin: 0;
+  }
+}
+
+// source lines, footnotes and other small print
+.reveal .slide div.aside,
+.reveal .slide aside {
+  left: $riso-pad-x;
+  bottom: $riso-pad-y;
+  font-family: $font-family-monospace;
+  font-size: 16px;
+  color: $riso-ink;
+}
+
+.reveal .footnotes,
+.reveal .aside-footnotes {
+  font-family: $font-family-monospace;
+}
+
+// ---- columns ----------------------------------------------------------------
+
+.reveal .columns {
+  display: flex;
+  gap: 36px;
+  align-items: flex-start;
+
+  > .column {
+    min-width: 0;
+  }
+}
+
+// ---- code -------------------------------------------------------------------
+
+.reveal :not(pre) > code {
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 0.86em;
+}
+
+.reveal div.sourceCode {
+  background: $riso-code-bg;
+  border: none;
+  border-radius: 10px;
+  box-shadow: 8px 8px 0 $riso-pink;
+  transform: rotate(1deg);
+  margin: 0 8px 16px 0;
+  overflow: visible;
+
+  pre {
+    margin: 0;
+  }
+}
+
+.reveal pre {
+  line-height: 1.6;
+}
+
+.reveal pre code {
+  color: $riso-paper;
+  background-color: $riso-code-bg;
+  max-height: none;
+}
+
+.reveal div.sourceCode pre code {
+  padding: 23px 26px;
+}
+
+// ---- tables -----------------------------------------------------------------
+
+.reveal table {
+  width: 100%;
+  margin: 0 0 26px;
+  border-collapse: collapse;
+  font-size: 21px;
+  font-variant-numeric: tabular-nums;
+
+  thead th {
+    background: $riso-ink;
+    color: $riso-paper;
+    font-family: $riso-heading-font;
+    font-weight: 800;
+    font-size: 20px;
+    border-bottom: none;
+    padding: 11px 16px;
+  }
+
+  tbody td {
+    border-bottom: 4px solid $riso-ink;
+    padding: 11px 16px;
+  }
+
+  tbody tr:nth-child(odd) td {
+    background: $riso-pink-tint;
+  }
+
+  tbody tr:last-child td {
+    border-bottom: 4px solid $riso-ink;
+  }
+
+  caption {
+    font-family: $font-family-monospace;
+    font-size: 16px;
+    text-align: left;
+  }
+}
+
+// ---- callouts: taped-on stickers -------------------------------------------
+
+// section div. for specificity over Quarto's 0.7em callout rule
+.reveal .slides section div.callout {
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 0 20px;
+  border: 4px dashed $riso-ink !important;
+  border-radius: 0;
+  background: $riso-pink-light;
+  transform: rotate(-1deg);
+  font-size: 20px;
+  line-height: 1.4;
+
+  &.callout-note,
+  &.callout-important {
+    background: $riso-blue-tint;
+  }
+
+  &.callout-caution,
+  &.callout-warning {
+    background: $riso-orange-tint;
+  }
+
+  // title and content sit on one line, like a label
+  .callout-body {
+    font-weight: 400;
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    padding: 13px 20px;
+  }
+
+  .callout-title {
+    background: transparent !important;
+    padding: 0;
+    margin: 0;
+    flex-shrink: 0;
+
+    p {
+      margin: 0;
+    }
+
+    strong {
+      font-family: $riso-heading-font;
+      font-weight: 800;
+      font-size: 23px;
+      color: $riso-ink;
+    }
+  }
+
+  .callout-icon-container {
+    display: none;
+  }
+
+  .callout-content {
+    padding: 0;
+
+    p {
+      margin: 0;
+    }
+  }
+
+  :not(pre) > code {
+    background: $riso-paper;
+  }
+}
+
+// ---- utility classes --------------------------------------------------------
+
+// [text]{.alert}: ink-pink emphasis
+.reveal .alert {
+  color: darken($riso-pink, 14%);
+  font-weight: 600;
+}
+
+// [text]{.highlight}: marker stroke
+.reveal .highlight {
+  @include riso-marker;
+}
+
+// [text]{.sticker}: rotated label
+.reveal .sticker {
+  @include riso-sticker;
+}
+
+// [text]{.misprint}: misregistered pink shadow
+.reveal .misprint {
+  text-shadow: 0.06em 0.045em 0 $riso-pink;
+}
+
+// .halftone on a slide: blue dot field behind the content
+.reveal .slide-background.halftone .slide-background-content {
+  @include riso-halftone;
+}
+
+// ---- title slide ------------------------------------------------------------
+//
+//  [subtitle sticker]
+//
+//  BIG MISPRINTED            ( pink blob )
+//  TITLE                   ( halftone disc )
+//
+//  Author  ✶  Affiliation  ✶  Date
+
+.reveal .slides section#title-slide {
+  padding: 52px 59px;
+  // reveal sets display inline; a grid is needed to pin the byline to the bottom
+  &.present {
+    display: grid !important;
+  }
+  grid-template-columns: auto auto 1fr;
+  grid-template-rows: auto 1fr auto;
+  column-gap: 26px;
+  align-items: center;
+
+  // pink ink blob, top right
+  &::before {
+    content: "";
+    position: absolute;
+    right: -66px;
+    top: -82px;
+    width: 459px;
+    height: 459px;
+    border-radius: 50%;
+    background: $riso-pink;
+    mix-blend-mode: multiply;
+  }
+
+  // blue halftone disc, overprinting the blob
+  &::after {
+    content: "";
+    position: absolute;
+    right: 115px;
+    top: 148px;
+    width: 361px;
+    height: 361px;
+    border-radius: 50%;
+    @include riso-halftone(4.4px, 13px);
+    mix-blend-mode: multiply;
+  }
+
+  > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  .subtitle {
+    @include riso-sticker;
+    grid-row: 1;
+    grid-column: 1 / -1;
+    justify-self: start;
+    margin: 0;
+  }
+
+  .title {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    max-width: 600px;
+    margin: 0;
+    font-size: 82px;
+    line-height: 0.9;
+    letter-spacing: -0.03em;
+    text-shadow: 6px 4px 0 $riso-pink;
+  }
+
+  .quarto-title-authors {
+    grid-row: 3;
+    grid-column: 1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 26px;
+    justify-content: flex-start;
+  }
+
+  .quarto-title-author {
+    display: flex;
+    gap: 26px;
+    align-items: baseline;
+    padding: 0;
+  }
+
+  .quarto-title-author-name,
+  .quarto-title-affiliation,
+  .date {
+    font-size: 21px;
+    font-weight: 600;
+    margin: 0;
+  }
+
+  .quarto-title-affiliation::before,
+  .date::before {
+    content: "\2736";
+    margin-right: 26px;
+  }
+
+  .date {
+    grid-row: 3;
+    grid-column: 2;
+  }
+
+  // no authors: the date starts the byline, without a separator
+  .quarto-title-authors:not(:has(.quarto-title-author)) + .date {
+    grid-column: 1;
+
+    &::before {
+      content: none;
+    }
+  }
+
+  .quarto-title-author-email {
+    display: none;
+  }
+}
+
+// ---- section slides (# level-1 headings) ------------------------------------
+//
+// Halftone background, a giant section number printed twice in misregistered
+// blue and pink, and the heading on a slip of paper bottom left.
+
+.reveal .slides {
+  counter-reset: riso-section;
+}
+
+.reveal .slide-background.level1:not(.quarto-title-block) .slide-background-content {
+  @include riso-halftone(4.6px, 16px);
+}
+
+// level-1 slides sit inside a vertical stack, so no child combinator here
+.reveal .slides section.level1:not(#title-slide) {
+  counter-increment: riso-section;
+
+  h1 {
+    position: absolute;
+    left: $riso-pad-x + 4px;
+    bottom: $riso-pad-y + 72px;
+    margin: 0;
+    font-size: 66px;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    background: $riso-paper;
+    padding: 13px 23px;
+    transform: rotate(-1.5deg);
+    z-index: 1;
+  }
+
+  &::before,
+  &::after {
+    content: counter(riso-section, decimal-leading-zero);
+    position: absolute;
+    left: 66px;
+    top: 10px;
+    font-family: $riso-heading-font;
+    font-weight: 800;
+    font-size: 410px;
+    line-height: 1;
+    letter-spacing: -0.05em;
+    color: $riso-blue;
+    mix-blend-mode: multiply;
+    pointer-events: none;
+  }
+
+  &::after {
+    left: 82px;
+    top: 20px;
+    color: $riso-pink;
+  }
+}
+
+// ---- chrome -----------------------------------------------------------------
+
+// div. for specificity: quarto-support's footer.css loads after the theme
+.reveal div.slide-number {
+  font-family: $font-family-monospace;
+  font-size: 13px;
+  background: $riso-ink;
+  color: $riso-paper;
+  padding: 3px 6px;
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+}
+
+.reveal .progress span {
+  background: $riso-pink;
+}
+
+.reveal .footer {
+  font-family: $font-family-monospace;
+  color: $riso-ink;
+}
+
+.reveal .controls {
+  color: $riso-pink;
+}

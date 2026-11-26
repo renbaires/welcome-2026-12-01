@@ -1,0 +1,196 @@
+/* quarto syntax highlight colors */
+:root {
+  --quarto-hl-kw-color: #FF9BD2;
+  --quarto-hl-cf-color: #FF9BD2;
+  --quarto-hl-im-color: #FF9BD2;
+  --quarto-hl-dt-color: #FFE36E;
+  --quarto-hl-bu-color: #FFFFFF;
+  --quarto-hl-fu-color: #FFFFFF;
+  --quarto-hl-ex-color: #FFFFFF;
+  --quarto-hl-st-color: #FFE36E;
+  --quarto-hl-vs-color: #FFE36E;
+  --quarto-hl-ss-color: #FFE36E;
+  --quarto-hl-ch-color: #FFE36E;
+  --quarto-hl-sc-color: #FF9BD2;
+  --quarto-hl-dv-color: #FF9BD2;
+  --quarto-hl-bn-color: #FF9BD2;
+  --quarto-hl-fl-color: #FF9BD2;
+  --quarto-hl-cn-color: #FF9BD2;
+  --quarto-hl-co-color: #A9C8E8;
+  --quarto-hl-do-color: #A9C8E8;
+  --quarto-hl-cv-color: #A9C8E8;
+  --quarto-hl-an-color: #A9C8E8;
+  --quarto-hl-at-color: #FFE36E;
+  --quarto-hl-pp-color: #FF9BD2;
+  --quarto-hl-in-color: #A9C8E8;
+  --quarto-hl-wa-color: #FFE36E;
+  --quarto-hl-al-color: #FF9BD2;
+  --quarto-hl-er-color: #FF9BD2;
+  --quarto-hl-re-color: #A9C8E8;
+}
+
+/* other quarto variables */
+:root {
+  --quarto-font-monospace: SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+/* syntax highlight based on Pandoc's rules */
+/* Alert */
+code span.al {
+  color: #FF9BD2;
+  font-weight: bold;
+}
+
+/* Annotation */
+code span.an {
+  color: #A9C8E8;
+  font-weight: bold;
+  font-style: italic;
+}
+
+/* Attribute */
+code span.at {
+  color: #FFE36E;
+}
+
+/* BaseN */
+code span.bn {
+  color: #FF9BD2;
+}
+
+/* BuiltIn */
+code span.bu {
+  color: #FFFFFF;
+  font-weight: bold;
+}
+
+/* ControlFlow */
+code span.cf {
+  color: #FF9BD2;
+  font-weight: bold;
+}
+
+/* Char */
+code span.ch {
+  color: #FFE36E;
+}
+
+/* Constant */
+code span.cn {
+  color: #FF9BD2;
+}
+
+/* Comment */
+code span.co {
+  color: #A9C8E8;
+  font-style: italic;
+}
+
+/* CommentVar */
+code span.cv {
+  color: #A9C8E8;
+  font-weight: bold;
+  font-style: italic;
+}
+
+/* Documentation */
+code span.do {
+  color: #A9C8E8;
+  font-style: italic;
+}
+
+/* DataType */
+code span.dt {
+  color: #FFE36E;
+}
+
+/* DecVal */
+code span.dv {
+  color: #FF9BD2;
+}
+
+/* Error */
+code span.er {
+  color: #FF9BD2;
+  font-weight: bold;
+  text-decoration: underline;
+}
+
+/* Extension */
+code span.ex {
+  color: #FFFFFF;
+  font-weight: bold;
+}
+
+/* Float */
+code span.fl {
+  color: #FF9BD2;
+}
+
+/* Function */
+code span.fu {
+  color: #FFFFFF;
+  font-weight: bold;
+}
+
+/* Import */
+code span.im {
+  color: #FF9BD2;
+  font-weight: bold;
+}
+
+/* Information */
+code span.in {
+  color: #A9C8E8;
+  font-weight: bold;
+  font-style: italic;
+}
+
+/* Keyword */
+code span.kw {
+  color: #FF9BD2;
+  font-weight: bold;
+}
+
+/* Preprocessor */
+code span.pp {
+  color: #FF9BD2;
+}
+
+/* RegionMarker */
+code span.re {
+  color: #A9C8E8;
+}
+
+/* SpecialChar */
+code span.sc {
+  color: #FF9BD2;
+}
+
+/* SpecialString */
+code span.ss {
+  color: #FFE36E;
+}
+
+/* String */
+code span.st {
+  color: #FFE36E;
+}
+
+/* VerbatimString */
+code span.vs {
+  color: #FFE36E;
+}
+
+/* Warning */
+code span.wa {
+  color: #FFE36E;
+  font-weight: bold;
+  font-style: italic;
+}
+
+.prevent-inlining {
+  content: "</";
+}
+
+/*# sourceMappingURL=5ca532861b7a0c2bfadd422faae35ba8.css.map */

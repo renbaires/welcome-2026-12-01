@@ -1,0 +1,152 @@
+/* quarto syntax highlight colors */
+:root {
+  --quarto-hl-kw-color: #FFE14D;
+  --quarto-hl-cf-color: #FFE14D;
+  --quarto-hl-im-color: #FFE14D;
+  --quarto-hl-pp-color: #FFE14D;
+  --quarto-hl-bu-color: #FFFFFF;
+  --quarto-hl-fu-color: #FFFFFF;
+  --quarto-hl-ex-color: #FFFFFF;
+  --quarto-hl-dt-color: #FFFFFF;
+  --quarto-hl-st-color: #A8B6FF;
+  --quarto-hl-vs-color: #A8B6FF;
+  --quarto-hl-ss-color: #A8B6FF;
+  --quarto-hl-ch-color: #A8B6FF;
+  --quarto-hl-sc-color: #A8B6FF;
+  --quarto-hl-dv-color: #FFE14D;
+  --quarto-hl-bn-color: #FFE14D;
+  --quarto-hl-fl-color: #FFE14D;
+  --quarto-hl-cn-color: #FFE14D;
+  --quarto-hl-co-color: #9A9A9A;
+  --quarto-hl-do-color: #9A9A9A;
+  --quarto-hl-cv-color: #9A9A9A;
+  --quarto-hl-an-color: #9A9A9A;
+  --quarto-hl-in-color: #9A9A9A;
+}
+
+/* other quarto variables */
+:root {
+  --quarto-font-monospace: SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+/* syntax highlight based on Pandoc's rules */
+/* Annotation */
+code span.an {
+  color: #9A9A9A;
+  font-style: italic;
+}
+
+/* BaseN */
+code span.bn {
+  color: #FFE14D;
+}
+
+/* BuiltIn */
+code span.bu {
+  color: #FFFFFF;
+}
+
+/* ControlFlow */
+code span.cf {
+  color: #FFE14D;
+}
+
+/* Char */
+code span.ch {
+  color: #A8B6FF;
+}
+
+/* Constant */
+code span.cn {
+  color: #FFE14D;
+}
+
+/* Comment */
+code span.co {
+  color: #9A9A9A;
+  font-style: italic;
+}
+
+/* CommentVar */
+code span.cv {
+  color: #9A9A9A;
+  font-style: italic;
+}
+
+/* Documentation */
+code span.do {
+  color: #9A9A9A;
+  font-style: italic;
+}
+
+/* DataType */
+code span.dt {
+  color: #FFFFFF;
+}
+
+/* DecVal */
+code span.dv {
+  color: #FFE14D;
+}
+
+/* Extension */
+code span.ex {
+  color: #FFFFFF;
+}
+
+/* Float */
+code span.fl {
+  color: #FFE14D;
+}
+
+/* Function */
+code span.fu {
+  color: #FFFFFF;
+}
+
+/* Import */
+code span.im {
+  color: #FFE14D;
+}
+
+/* Information */
+code span.in {
+  color: #9A9A9A;
+  font-style: italic;
+}
+
+/* Keyword */
+code span.kw {
+  color: #FFE14D;
+}
+
+/* Preprocessor */
+code span.pp {
+  color: #FFE14D;
+}
+
+/* SpecialChar */
+code span.sc {
+  color: #A8B6FF;
+}
+
+/* SpecialString */
+code span.ss {
+  color: #A8B6FF;
+}
+
+/* String */
+code span.st {
+  color: #A8B6FF;
+}
+
+/* VerbatimString */
+code span.vs {
+  color: #A8B6FF;
+}
+
+.prevent-inlining {
+  content: "</";
+}
+
+/*# sourceMappingURL=cb28185d6c5458e6d9795b51c04a24ee.css.map */
