@@ -1,7 +1,9 @@
 ---
 title: "R, IA y comunidad"
-format: pop-revealjs
-logo: logo.png
+format:
+  pop-revealjs:
+    css: custom.css
+    logo: logo.png
 subtitle: "¡nos encontramos para cerrar el año!"
 author:
   - name: R en Buenos Aires, R Ladies & Núcleo de Innovación Social
@@ -10,19 +12,19 @@ title-slide-attributes:
   data-background-size: 20%
   data-background-position: 95% 5%
   data-background-repeat: no-repeat
-
 ---
 
-# Código de conducta 
+## Código de conducta {.cdc}
 
-<!-- [RENBA]{.alert} -->
-<!-- [Probamos]{.highlight} -->
-<!-- [chan]{.sticker} -->
-::: incremental
--   🌈 Nuestro objetivo es que disfrutes este espacio. [Si algo no está bien]{.highlight}, avísanos.
-
--   🛡️ Todos los espacios de participación R en Buenos Aires, se rigen por el [Código de conducta de R en Buenos Aires.](https://renbaires.github.io/cdc)
+:::: tarjetas
+::: {}
+Queremos que disfrutes este espacio. [Si algo no está bien]{.highlight}, avisanos.
 :::
+
+::: {}
+Todos los espacios de R en Buenos Aires se rigen por nuestro [Código de conducta](https://renbaires.github.io/cdc).
+:::
+::::
 
 ## Patrocinan & apoyan
 
@@ -38,45 +40,62 @@ title-slide-attributes:
 
 # Organizan este evento
 
-## 
+## Organizadores
 
+![](organizadores.png)
 
 ## ¿Quiénes organizan? {.organizan}
 
-:::::: columns
-::: {.column width="33%"}
-![](imagenes/logoba.png){width="140"}
+::::: tarjetas
+::: {}
+![](https://renbaires.github.io/image/BA-1.png)
 
 ### R en Buenos Aires
 
 Conectamos a quienes usan R en Buenos Aires, sin importar su nivel ni su área, para promover el aprendizaje continuo y los proyectos interdisciplinarios.
 
-[{{< fa brands meetup >}}](LINK_MEETUP_RENBA)
-[{{< fa brands github >}}](LINK_GITHUB_RENBA)
-[{{< fa brands instagram >}}](LINK_IG_RENBA)
+[[{{< fa brands linkedin >}}](https://www.linkedin.com/company/r-en-buenos-aires/) [{{< fa brands github >}}](https://github.com/renbaires) [{{< fa brands instagram >}}](https://www.instagram.com/renbuenosaires)]{.redes}
 :::
 
-::: {.column width="33%"}
-![](https://rladiesba.netlify.app/author/rladies-buenos-aires/avatar_huae50964fd4ece6c135015c99a5e9a56e_144270_270x270_fill_lanczos_center_2.png){width="140"}
+::: {}
+![](https://rladiesba.netlify.app/author/rladies-buenos-aires/avatar_huae50964fd4ece6c135015c99a5e9a56e_144270_270x270_fill_lanczos_center_2.png)
 
 ### R-Ladies Buenos Aires
 
 Capítulo local de R-Ladies Global. Promovemos la diversidad de género en la comunidad R con un espacio amigable para géneros menos representados.
 
-[{{< fa globe >}}](https://rladiesba.netlify.app)
-
+[[{{< fa globe >}}](https://rladiesba.netlify.app)]{.redes}
 :::
 
-::: {.column width="33%"}
-![](imagenes/nis.png){width="140"}
+::: {}
+![](nis.png)
 
-### NIS
+### Núcleo de Innovación Social
 
-blablablablabla
+Laboratorio multidisciplinario que crea iniciativas de investigación, desarrollo y formación para generar conocimiento accionable basado en evidencia.
 
-[{{< fa globe >}}](LINK_WEB_NIS)
-[{{< fa brands linkedin >}}](LINK_LINKEDIN_NIS)
-[{{< fa brands instagram >}}](LINK_IG_NIS)
+[[{{< fa globe >}}](https://nucleodeinnovacionsocial.com.ar/) [{{< fa brands linkedin >}}](https://www.linkedin.com/company/nucleois) [{{< fa brands instagram >}}](https://www.instagram.com/nucleodeinnovacion)]{.redes}
 :::
-::::::
+:::::
 
+# ¡Atención! {.rosa}
+
+::: aviso
+Durante el encuentro vamos a sacar fotos y grabar videos. Si preferís no aparecer, avisanos.
+:::
+
+## Agenda del día
+
+:::: agenda
+::: {}
+**IA generativa y *vibe coding* en I+D** — herramientas, datos sensibles, sostenibilidad y aplicaciones en R
+:::
+
+::: {}
+**Comunidad: cómo sumarte** — useR! Chile, posit::conf 2027, R Contributors, NIS Academy y más
+:::
+
+::: {}
+**Networking y cierre**
+:::
+::::

@@ -1,0 +1,143 @@
+/* ===== SECCIONES (#): sin número, título inclinado + cinta que corre ===== */
+.reveal .slides section.level1:not(#title-slide) {
+  justify-content: center !important;
+  align-items: center !important;
+}
+.reveal .slides section.level1:not(#title-slide)::before {
+  content: none !important;
+}
+.reveal .slides section.level1:not(#title-slide) h1 {
+  font-size: 62px;
+  width: fit-content;
+  max-width: 760px;
+  text-align: center;
+  padding: 18px 36px;
+  transform: rotate(-3deg);
+  box-shadow: 14px 14px 0 #0A0A0A;
+}
+.reveal .slides section.level1:not(#title-slide)::after {
+  content: "R EN BUENOS AIRES  *  R-LADIES BUENOS AIRES  *  NÚCLEO DE INNOVACIÓN SOCIAL  *  R EN BUENOS AIRES  *  R-LADIES BUENOS AIRES  *  NÚCLEO DE INNOVACIÓN SOCIAL  *  R EN BUENOS AIRES  *  R-LADIES BUENOS AIRES  *  NÚCLEO DE INNOVACIÓN SOCIAL  *  ";
+  position: absolute;
+  left: -10%;
+  bottom: 70px;
+  width: 300%;
+  padding: 12px 0;
+  background: #0A0A0A;
+  color: #FFE14D;
+  font-family: "Archivo Black", sans-serif;
+  font-size: 22px;
+  white-space: pre;
+  transform: rotate(2deg);
+  animation: cinta 40s linear infinite;
+}
+@keyframes cinta {
+  from { translate: 0 0; }
+  to   { translate: -33.33% 0; }
+}
+
+/* Colores alternativos de sección: # Título {.rosa} o {.amarillo} */
+.reveal .slide-background.rosa .slide-background-content { background: #FF4F8B; }
+.reveal .slide-background.amarillo .slide-background-content { background: #FFE14D; }
+.reveal .slides section.level1.amarillo::after { background: #3050FF; color: #fff; }
+
+/* ===== TARJETAS ===== */
+.reveal .tarjetas {
+  display: flex;
+  gap: 34px;
+  align-items: stretch;
+  margin-top: 10px;
+}
+.reveal .tarjetas > div {
+  flex: 1;
+  background: #fff;
+  border: 5px solid #0A0A0A;
+  box-shadow: 10px 10px 0 #0A0A0A;
+  padding: 24px 26px;
+  transition: transform .15s, box-shadow .15s;
+}
+.reveal .tarjetas > div:nth-child(2) { background: #FF4F8B; transform: rotate(1deg); }
+.reveal .tarjetas > div:nth-child(3) { background: #3050FF; color: #fff; transform: rotate(-0.8deg); }
+.reveal .tarjetas > div:nth-child(3) h3 { color: #fff !important; }
+.reveal .tarjetas > div:nth-child(3) .redes a { background: #FFE14D; color: #0A0A0A; }
+.reveal .tarjetas > div:hover {
+  transform: rotate(0) translate(-4px, -4px);
+  box-shadow: 14px 14px 0 #0A0A0A;
+}
+.reveal .cdc .tarjetas { margin-top: 40px; }
+.reveal .cdc .tarjetas > div { font-size: 26px; font-weight: 600; line-height: 1.3; }
+
+/* ===== QUIÉNES ORGANIZAN ===== */
+.reveal .organizan .tarjetas > div {
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.35;
+}
+.reveal .organizan .tarjetas img {
+  height: 90px;
+  width: auto;
+  margin: 0 0 10px;
+  border: 4px solid #0A0A0A;
+  background: #fff;
+}
+.reveal .organizan .tarjetas h3 {
+  font-size: 21px;
+  color: #0A0A0A;
+  margin: 0 0 8px;
+}
+.reveal .organizan .redes a {
+  display: inline-block;
+  font-size: 20px;
+  padding: 4px 9px;
+  margin: 12px 6px 0 0;
+  background: #0A0A0A;
+  color: #fff;
+  border: none;
+}
+.reveal .organizan .redes a:hover { background: #3050FF; }
+
+/* ===== AGENDA: bloques numerados en escalera ===== */
+.reveal .agenda {
+  counter-reset: paso;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.reveal .agenda > div {
+  counter-increment: paso;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  background: #fff;
+  border: 5px solid #0A0A0A;
+  box-shadow: 10px 10px 0 #0A0A0A;
+  padding: 14px 22px;
+  font-size: 20px;
+  font-weight: 600;
+}
+.reveal .agenda > div::before {
+  content: counter(paso, decimal-leading-zero);
+  font-family: "Archivo Black", sans-serif;
+  font-size: 40px;
+  color: #3050FF;
+  -webkit-text-stroke: 2px #0A0A0A;
+}
+.reveal .agenda > div p { margin: 0; }
+.reveal .agenda strong {
+  font-family: "Archivo Black", sans-serif;
+  font-weight: 400;
+  text-transform: uppercase;
+}
+.reveal .agenda > div:nth-child(2) { margin-left: 40px; background: #FFE14D; }
+.reveal .agenda > div:nth-child(3) { margin-left: 80px; }
+
+/* ===== AVISO ===== */
+.reveal .aviso {
+  max-width: 620px;
+  background: #fff;
+  border: 5px solid #0A0A0A;
+  box-shadow: 10px 10px 0 #0A0A0A;
+  padding: 22px 26px;
+  font-size: 26px;
+  font-weight: 700;
+  transform: rotate(2deg);
+}
