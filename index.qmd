@@ -6,7 +6,7 @@ format:
     logo: logo.png
 subtitle: "¡nos encontramos para cerrar el año!"
 author:
-  - name: R en Buenos Aires, R Ladies & Núcleo de Innovación Social
+  - name: R en Buenos Aires, RLadies+ Buenos Aires & Núcleo de Innovación Social
 title-slide-attributes:
   data-background-image: logo.png
   data-background-size: 20%
