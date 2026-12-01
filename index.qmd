@@ -60,9 +60,9 @@ Conectamos a quienes usan R en Buenos Aires, sin importar su nivel ni su área, 
 ::: {}
 ![](https://rladiesba.netlify.app/author/rladies-buenos-aires/avatar_huae50964fd4ece6c135015c99a5e9a56e_144270_270x270_fill_lanczos_center_2.png)
 
-### R-Ladies Buenos Aires
+### RLadies+ Buenos Aires
 
-Capítulo local de R-Ladies Global. Promovemos la diversidad de género en la comunidad R con un espacio amigable para géneros menos representados.
+Capítulo local de RLadies+ Global. Promovemos la diversidad de género en la comunidad R con un espacio amigable para géneros menos representados.
 
 [[{{< fa globe >}}](https://rladiesba.netlify.app)]{.redes}
 :::
